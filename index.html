@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumaris — Infrastructure Engineering</title>
+<meta name="description" content="Lumaris designs and operates bare-metal cloud, platform infrastructure and observability for engineering teams across Europe.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07080f;
+    --bg-2: #0d0f1c;
+    --card: #111427;
+    --line: #23273d;
+    --text: #e9e7f2;
+    --muted: #8d8fa8;
+    --accent: #4fb8f5;
+    --accent-soft: rgba(79, 184, 245, .14);
+    --violet: #b98cf7;
+    --violet-soft: rgba(185, 140, 247, .1);
+    --ok: #7ee2a8;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+  .eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+  h2 { font-size: clamp(34px, 5vw, 54px); line-height: 1.04; margin: 14px 0 18px; }
+  h1 em, h2 em { color: var(--accent); background: linear-gradient(100deg, #3cc8f5, #6f7cf2 45%, #d58cf5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: .08em; }
+  h3 { font: 500 18px/1.3 var(--sans); }
+  .lead { color: var(--muted); max-width: 560px; }
+  section { padding: 110px 0; border-top: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+
+  /* nav */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 10; backdrop-filter: blur(14px); background: rgba(7, 8, 15, .72); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 400 26px/1 var(--serif); }
+  .logo img { width: 34px; height: 34px; mix-blend-mode: screen; }
+  nav ul { display: flex; gap: 30px; list-style: none; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  nav ul a:hover { color: var(--text); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .icon-btn { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); transition: .2s; }
+  .icon-btn:hover { color: var(--text); border-color: var(--violet); background: var(--violet-soft); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; border: 1px solid var(--line); transition: .2s; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.solid { background: linear-gradient(100deg, #3cc8f5, #6f7cf2 55%, #b98cf7); color: #06081a; border-color: transparent; }
+  .btn.solid:hover { filter: brightness(1.08); }
+  .btn.contact svg { width: 16px; height: 16px; }
+  .link { display: inline-block; margin-top: 26px; font: 500 12px/1 var(--mono); letter-spacing: .12em; color: var(--accent); }
+
+  /* hero */
+  .hero { position: relative; padding: 170px 0 90px; border: 0; overflow: hidden; }
+  .glow { position: absolute; top: -300px; left: 50%; width: 900px; height: 900px; transform: translateX(-50%); background: radial-gradient(circle, rgba(111,124,242,.22), rgba(213,140,245,.08) 40%, transparent 68%); pointer-events: none; }
+  .rings { position: absolute; top: 60px; right: -140px; width: 620px; opacity: .5; pointer-events: none; }
+  .hero h1 { position: relative; font-size: clamp(48px, 8.2vw, 100px); line-height: .98; margin: 22px 0 26px; max-width: 900px; }
+  .hero .lead { position: relative; font-size: 18px; }
+  .hero-cta { position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+  /* pillars */
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 70px; position: relative; }
+  .pillar { display: block; padding: 24px 22px 22px; border: 1px solid var(--line); border-radius: 18px; background: rgba(17, 20, 39, .75); transition: .25s; }
+  .pillar:hover { border-color: rgba(79,184,245,.5); transform: translateY(-3px); }
+  .pillar .eyebrow { color: var(--muted); font-size: 11px; }
+  .pillar h3 { margin: 18px 0 6px; font-family: var(--serif); font-weight: 400; font-size: 26px; }
+  .pillar p { color: var(--muted); font-size: 14px; }
+  .pillar .arrow { display: block; margin-top: 18px; color: var(--accent); font-family: var(--mono); font-size: 13px; }
+
+  /* cards / features */
+  .card { border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); font: 500 11px/1 var(--mono); letter-spacing: .14em; color: var(--muted); }
+  .feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 56px; }
+  .feat { padding: 24px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); }
+  .feat .eyebrow { font-size: 11px; }
+  .feat h3 { margin: 12px 0 8px; }
+  .feat p { color: var(--muted); font-size: 14px; }
+  .specs { margin-top: 30px; border-top: 1px solid var(--line); }
+  .spec { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .spec span:first-child { color: var(--muted); }
+  .spec span:last-child { font-family: var(--mono); font-size: 13px; text-align: right; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--ok); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(126,226,168,.6); } 70%, 100% { box-shadow: 0 0 0 10px rgba(126,226,168,0); } }
+
+  /* rack visual */
+  .rack { padding: 22px; display: grid; gap: 8px; }
+  .unit { display: grid; grid-template-columns: 54px 1fr 70px; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); font: 12px/1 var(--mono); color: var(--muted); }
+  .unit .leds { display: flex; gap: 5px; }
+  .unit .leds i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); opacity: .35; animation: blink 1.6s infinite; }
+  .unit .leds i:nth-child(2) { animation-delay: .4s; }
+  .unit .leds i:nth-child(3) { animation-delay: .9s; background: var(--accent); }
+  @keyframes blink { 50% { opacity: 1; } }
+  .unit .load { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .unit .load b { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--violet)); border-radius: 99px; }
+  .unit span:last-child { text-align: right; color: var(--text); }
+
+  /* pipeline visual */
+  .pipe { padding: 30px 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; position: relative; }
+  .stage { text-align: center; padding: 18px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); position: relative; }
+  .stage b { display: block; font: 400 22px/1 var(--serif); margin-bottom: 8px; color: var(--accent); }
+  .stage span { font: 11px/1.3 var(--mono); color: var(--muted); letter-spacing: .06em; }
+  .stage.on { border-color: rgba(79,184,245,.55); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .pipe-foot { padding: 0 22px 22px; font: 11px/1.6 var(--mono); color: var(--muted); letter-spacing: .1em; text-align: center; }
+
+  /* observability chart */
+  .chart { padding: 22px; }
+  .chart svg { width: 100%; height: 190px; display: block; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .kpi { padding: 18px 20px; border-right: 1px solid var(--line); }
+  .kpi:last-child { border: 0; }
+  .kpi b { display: block; font: 400 30px/1 var(--serif); margin-bottom: 6px; }
+  .kpi span { font: 11px/1 var(--mono); color: var(--muted); letter-spacing: .1em; }
+  .trace { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 3.2s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* networks */
+  .lava { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0; }
+  .lava-side { padding: 28px; border-right: 1px solid var(--line); }
+  .lava-side .eyebrow { color: var(--violet); }
+  .lava-side h3 { font: 400 32px/1.05 var(--serif); margin: 12px 0 10px; }
+  .lava-side p { color: var(--muted); font-size: 14px; }
+  .addr { margin-top: 20px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); display: flex; align-items: center; gap: 10px; }
+  .addr code { font: 12px/1.4 var(--mono); word-break: break-all; flex: 1; }
+  .addr button { font: 500 11px/1 var(--mono); color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+  .mini { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+  .mini div { padding: 22px 20px; border-right: 1px solid var(--line); }
+  .mini div:last-child { border: 0; }
+  .mini b { display: block; font: 400 32px/1 var(--serif); margin-bottom: 8px; }
+  .mini span { font: 11px/1.3 var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+  .chips { padding: 22px 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: 500 11px/1 var(--mono); padding: 7px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+  .chip.t { background: var(--violet-soft); color: var(--violet); }
+  .chips-legend { padding: 0 20px 22px; display: flex; gap: 18px; font: 11px/1 var(--mono); color: var(--muted); }
+  .chips-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; background: var(--c); }
+  .other { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+
+  /* principles */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; border-top: 1px solid var(--line); }
+  .step { padding: 30px 28px 0 0; }
+  .step + .step { padding-left: 28px; border-left: 1px solid var(--line); }
+  .step b { font: 400 54px/1 var(--serif); color: var(--accent); }
+  .step h3 { margin: 16px 0 8px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  footer { border-top: 1px solid var(--line); padding: 56px 0 50px; color: var(--muted); font-size: 14px; }
+  .foot { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 30px; }
+  .foot h4 { font: 500 11px/1 var(--mono); letter-spacing: .14em; color: var(--text); margin-bottom: 14px; }
+  .foot ul { list-style: none; display: grid; gap: 8px; }
+  .foot a:hover { color: var(--text); }
+  .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line); font: 11px/1 var(--mono); letter-spacing: .1em; }
+
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .8s; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    nav ul { display: none; }
+    .pillars, .feats { grid-template-columns: repeat(2, 1fr); }
+    .split, .lava { grid-template-columns: 1fr; gap: 40px; }
+    .lava { gap: 0; }
+    .lava-side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .other, .steps { grid-template-columns: 1fr; }
+    .step + .step { padding-left: 0; border-left: 0; }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .rings { display: none; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .pillars, .feats { grid-template-columns: 1fr; }
+    .pipe { grid-template-columns: repeat(2, 1fr); }
+    .mini b, .kpi b { font-size: 26px; }
+    section { padding: 80px 0; }
+    nav .btn:not(.contact) { display: none; }
+    nav .btn.contact { padding: 10px 16px; }
+  }
+
+  /* hero v2 (09.11.2026): full width, centered, orbit behind the headline */
+  .hero { padding: 150px 0 80px; text-align: center; }
+  .hero .hero-wide { max-width: none; padding: 0 clamp(16px, 4vw, 64px); }
+  .glow { top: -200px; width: 1400px; height: 1100px; background: radial-gradient(ellipse at center, rgba(111,124,242,.24), rgba(213,140,245,.09) 42%, transparent 70%); }
+  .rings { top: 40px; left: 50%; right: auto; width: min(1100px, 120vw); transform: translateX(-50%); opacity: .45; }
+  .hero h1 { font-size: clamp(52px, 10.5vw, 168px); line-height: .92; letter-spacing: -.025em; max-width: none; margin: 26px auto 30px; }
+  .hero h1 .line { display: block; }
+  .hero .lead { margin: 0 auto; font-size: 19px; max-width: 620px; }
+  .hero-cta { justify-content: center; }
+  .hero .eyebrow { display: inline-flex; align-items: center; gap: 14px; }
+  .hero .eyebrow::before, .hero .eyebrow::after { content: ""; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
+  .hero .eyebrow::after { transform: scaleX(-1); }
+  .hero .pillars { text-align: left; margin: 84px auto 0; max-width: 1280px; }
+  @media (max-width: 960px) {
+    .rings { display: block; top: 90px; width: 760px; opacity: .3; }
+    .hero { padding: 130px 0 70px; }
+  }
+  @media (max-width: 560px) {
+    .hero .eyebrow::before, .hero .eyebrow::after { width: 20px; }
+    .hero .lead { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="">
+      Lumaris
+    </a>
+    <ul>
+      <li><a href="#cloud">Cloud</a></li>
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#observability">Observability</a></li>
+      <li><a href="#networks">Networks</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn solid contact" href="mailto:lumarispro@gmail.com">Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="glow"></div>
+  <svg class="rings" viewBox="0 0 600 600" fill="none">
+    <circle cx="300" cy="300" r="120" stroke="#4fb8f5" stroke-opacity=".35"/>
+    <circle cx="300" cy="300" r="190" stroke="#4fb8f5" stroke-opacity=".2" stroke-dasharray="2 8"/>
+    <circle cx="300" cy="300" r="260" stroke="#b98cf7" stroke-opacity=".18"/>
+    <circle cx="420" cy="300" r="5" fill="#4fb8f5"/>
+    <circle cx="300" cy="110" r="4" fill="#b98cf7"/>
+    <circle cx="116" cy="400" r="3" fill="#4fb8f5" fill-opacity=".7"/>
+  </svg>
+  <div class="wrap hero-wide">
+    <span class="eyebrow">Infrastructure engineering · Europe</span>
+    <h1><span class="line">Infrastructure,</span><span class="line">kept in <em>steady light.</em></span></h1>
+    <p class="lead">Lumaris designs and operates the layer underneath your product: bare-metal cloud, platform automation and observability, run by engineers who treat uptime as a craft.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#cloud">Explore what we run ↗</a>
+      <a class="btn" href="#approach">How we work</a>
+    </div>
+
+    <div class="pillars">
+      <a class="pillar" href="#cloud"><span class="eyebrow">Compute</span><h3>Bare-metal cloud</h3><p>Dedicated servers, private racks, no noisy neighbours.</p><span class="arrow">↗</span></a>
+      <a class="pillar" href="#platform"><span class="eyebrow">Automation</span><h3>Platform operations</h3><p>Kubernetes, IaC and delivery pipelines, run for you.</p><span class="arrow">↗</span></a>
+      <a class="pillar" href="#observability"><span class="eyebrow">Visibility</span><h3>Observability</h3><p>Metrics, logs and traces that explain what happened.</p><span class="arrow">↗</span></a>
+      <a class="pillar" href="#networks"><span class="eyebrow">Web3</span><h3>Network nodes</h3><p>Validator and RPC infrastructure for public chains.</p><span class="arrow">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<section id="cloud">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Bare-metal cloud</span>
+      <h2>Real hardware.<br><em>Cloud ergonomics.</em></h2>
+      <p class="lead">We run our own fleet of dedicated servers in European data centres and hand it to you with an API, images and network already in place. You get the performance of owned hardware without owning the problems.</p>
+      <div class="specs">
+        <div class="spec"><span>Processors</span><span>AMD EPYC · high-frequency Ryzen</span></div>
+        <div class="spec"><span>Storage</span><span>Enterprise NVMe · RAID 1/10</span></div>
+        <div class="spec"><span>Network</span><span>10–25 GbE · private VLANs</span></div>
+        <div class="spec"><span>Provisioning</span><span>API · PXE · custom images</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-head"><span>RACK EU-01 · LIVE LOAD</span><span class="status"><span class="dot"></span>NOMINAL</span></div>
+      <div class="rack" id="rack"></div>
+    </div>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="wrap">
+    <div class="split">
+      <div class="card reveal">
+        <div class="card-head"><span>DELIVERY PIPELINE</span><span>RUN #4182</span></div>
+        <div class="pipe" id="pipe">
+          <div class="stage"><b>01</b><span>COMMIT</span></div>
+          <div class="stage"><b>02</b><span>BUILD &amp; TEST</span></div>
+          <div class="stage"><b>03</b><span>CANARY</span></div>
+          <div class="stage"><b>04</b><span>ROLLOUT</span></div>
+        </div>
+        <div class="pipe-foot">GIT  →  CI  →  STAGED ROLLOUT  →  AUTOMATIC ROLLBACK</div>
+      </div>
+      <div>
+        <span class="eyebrow">Platform operations</span>
+        <h2>From one service<br><em>to a whole platform.</em></h2>
+        <p class="lead">We build and run the platform your developers deploy to: Kubernetes clusters, infrastructure as code and delivery pipelines with sensible defaults. Your team ships features; we keep the ground steady.</p>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="feat reveal"><span class="eyebrow">Orchestration</span><h3>Managed Kubernetes</h3><p>Hardened clusters on our metal or yours, upgraded on a schedule, not in a panic.</p></div>
+      <div class="feat reveal"><span class="eyebrow">Code</span><h3>Infrastructure as code</h3><p>Terraform and Ansible for every change, reviewed and reproducible.</p></div>
+      <div class="feat reveal"><span class="eyebrow">Delivery</span><h3>CI/CD pipelines</h3><p>Canary releases and automatic rollback built into the path to production.</p></div>
+      <div class="feat reveal"><span class="eyebrow">Resilience</span><h3>Backup &amp; recovery</h3><p>Off-site snapshots and recovery drills, so restores are routine.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="observability">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Observability</span>
+      <h2>See the system.<br><em>Before it speaks up.</em></h2>
+      <p class="lead">Every machine and service we run reports into one observability stack: metrics, logs and traces correlated by default. Alerts point to a cause, not a symptom, and on-call engineers act on them around the clock.</p>
+      <div class="specs">
+        <div class="spec"><span>Metrics</span><span>Prometheus · long-term storage</span></div>
+        <div class="spec"><span>Logs &amp; traces</span><span>Loki · OpenTelemetry</span></div>
+        <div class="spec"><span>Alerting</span><span>24/7 on-call · runbooks</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-head"><span>P95 LATENCY · LAST 24H</span><span class="status"><span class="dot"></span>WITHIN SLO</span></div>
+      <div class="chart">
+        <svg viewBox="0 0 500 190" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4fb8f5" stop-opacity=".28"/><stop offset="1" stop-color="#4fb8f5" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g stroke="#23273d" stroke-width="1"><line x1="0" y1="40" x2="500" y2="40"/><line x1="0" y1="95" x2="500" y2="95"/><line x1="0" y1="150" x2="500" y2="150"/></g>
+          <line x1="0" y1="58" x2="500" y2="58" stroke="#b98cf7" stroke-opacity=".6" stroke-dasharray="4 6"/>
+          <text x="496" y="52" text-anchor="end" fill="#b98cf7" font-family="JetBrains Mono" font-size="10">SLO</text>
+          <path d="M0 132 L25 128 L50 136 L75 120 L100 126 L125 112 L150 118 L175 104 L200 110 L225 88 L250 102 L275 96 L300 108 L325 100 L350 114 L375 106 L400 118 L425 110 L450 122 L475 116 L500 120 L500 190 L0 190 Z" fill="url(#fill)"/>
+          <path class="trace" d="M0 132 L25 128 L50 136 L75 120 L100 126 L125 112 L150 118 L175 104 L200 110 L225 88 L250 102 L275 96 L300 108 L325 100 L350 114 L375 106 L400 118 L425 110 L450 122 L475 116 L500 120" fill="none" stroke="#4fb8f5" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>99.95%</b><span>TARGET UPTIME</span></div>
+        <div class="kpi"><b>24/7</b><span>ON-CALL</span></div>
+        <div class="kpi"><b>&lt;5 min</b><span>ALERT TO ACK</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="networks">
+  <div class="wrap">
+    <span class="eyebrow">Decentralized networks</span>
+    <h2>The same discipline,<br><em>on public chains.</em></h2>
+    <p class="lead">Blockchain nodes are demanding infrastructure: they never stop syncing and their performance is measured in public. We apply the same hardware, automation and monitoring to RPC and validator operations.</p>
+
+    <div class="card lava reveal" style="margin-top:48px">
+      <div class="lava-side">
+        <span class="eyebrow">Lava Network · RPC provider</span>
+        <h3>Relays for thirty-four chains.</h3>
+        <p>Lumaris is a staked provider on Lava, a decentralized RPC network where every response is scored by consumers on-chain.</p>
+        <div class="addr"><code id="addr">lava@15ngms6me8r486xs3nda0y6p2d56gym687etymg</code><button id="copy" type="button">COPY</button></div>
+        <a class="link" href="https://info.lavanet.xyz/provider/lava@15ngms6me8r486xs3nda0y6p2d56gym687etymg" target="_blank" rel="noopener">VIEW ON LAVA INFO ↗</a>
+      </div>
+      <div>
+        <div class="mini">
+          <div><b>55.6M</b><span>Relays served</span></div>
+          <div><b>34</b><span>Services healthy</span></div>
+          <div><b>3.63M</b><span>LAVA staked</span></div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="chips-legend"><span style="--c:var(--accent)">Mainnet</span><span style="--c:var(--violet)">Testnet</span></div>
+      </div>
+    </div>
+
+    <div class="other">
+      <div class="feat reveal"><span class="eyebrow">Sync</span><h3>Snapshots &amp; state-sync</h3><p>Nodes rejoin the tip in minutes, not days, after upgrades or failures.</p></div>
+      <div class="feat reveal"><span class="eyebrow">Upgrades</span><h3>Coordinated upgrades</h3><p>Chain upgrades tracked and rehearsed before the halt height arrives.</p></div>
+      <div class="feat reveal"><span class="eyebrow">Health</span><h3>Per-chain monitoring</h3><p>Block lag, peer count and response quality on every node we run.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <span class="eyebrow">How we work</span>
+    <h2>Quiet infrastructure<br><em>is a choice.</em></h2>
+    <p class="lead">Nothing we run is clever for its own sake. We pick boring, proven tools and spend our effort on operating them well.</p>
+    <div class="steps">
+      <div class="step reveal"><b>01</b><h3>Design for failure</h3><p>Every component is planned with its failure mode in mind: redundancy where it matters, simplicity everywhere else.</p></div>
+      <div class="step reveal"><b>02</b><h3>Automate the routine</h3><p>Provisioning, patching and recovery are code. People spend their time on judgement, not repetition.</p></div>
+      <div class="step reveal"><b>03</b><h3>Measure everything</h3><p>If it isn't observed, it isn't operated. Every decision traces back to data we collected.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo" style="font-size:24px">Lumaris</a>
+        <p style="margin-top:14px;max-width:300px">Infrastructure engineering for teams who would rather ship than babysit servers.</p>
+      </div>
+      <div><h4>SERVICES</h4><ul><li><a href="#cloud">Bare-metal cloud</a></li><li><a href="#platform">Platform operations</a></li><li><a href="#observability">Observability</a></li></ul></div>
+      <div><h4>NETWORKS</h4><ul><li><a href="#networks">RPC infrastructure</a></li><li><a href="https://info.lavanet.xyz/provider/lava@15ngms6me8r486xs3nda0y6p2d56gym687etymg" target="_blank" rel="noopener">Lava provider</a></li></ul></div>
+      <div><h4>COMPANY</h4><ul><li><a href="#approach">Approach</a></li><li><a href="https://discord.com/users/1035236848882159666" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/lumarispro" target="_blank" rel="noopener">GitHub</a></li><li><a href="mailto:lumarispro@gmail.com">Contact</a></li><li>Europe</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 LUMARIS</span></div>
+  </div>
+</footer>
+
+<script>
+  const specs = [
+    ["ARBITRUM", 0], ["AVAX", 0], ["AVALANCHEC", 0], ["AVALANCHEP", 0], ["BTC", 0], ["CARDANO", 0], ["CASPER", 0],
+    ["COSMOSHUB", 0], ["FTM250", 0], ["IOTA", 0], ["LAVA", 0], ["NEAR", 0], ["OPTM", 0], ["POLKADOTASSETHUB", 0],
+    ["SONIC", 0], ["STRK", 0], ["TEZOS", 0], ["TRX", 0], ["XLM", 0],
+    ["AVAXT", 1], ["BASES", 1], ["BSCT", 1], ["CARDANOT", 1], ["CASPERT", 1], ["COSMOSHUBT", 1],
+    ["HYPERLIQUIDT", 1], ["IOTAT", 1], ["NEART", 1], ["OPTMS", 1], ["POLKADOTASSETHUBT", 1], ["POLYGONA", 1],
+    ["TEZOST", 1], ["TRXT", 1], ["XLMT", 1]
+  ];
+  document.getElementById("chips").innerHTML = specs.map(([s, t]) => `<span class="chip${t ? " t" : ""}">${s}</span>`).join("");
+
+  const units = [["NODE-01", 72], ["NODE-02", 48], ["NODE-03", 81], ["NODE-04", 36], ["NODE-05", 64], ["STOR-01", 57]];
+  const rack = document.getElementById("rack");
+  rack.innerHTML = units.map(([n, v]) =>
+    `<div class="unit"><span class="leds"><i></i><i></i><i></i></span><div><div style="margin-bottom:7px">${n}</div><div class="load"><b style="width:${v}%"></b></div></div><span>${v}%</span></div>`).join("");
+  setInterval(() => {
+    rack.querySelectorAll(".unit").forEach(u => {
+      const v = Math.max(20, Math.min(92, parseInt(u.lastChild.textContent) + Math.round(Math.random() * 10 - 5)));
+      u.querySelector(".load b").style.width = v + "%";
+      u.lastChild.textContent = v + "%";
+    });
+  }, 1800);
+
+  const stages = document.querySelectorAll("#pipe .stage");
+  let si = 0;
+  setInterval(() => {
+    stages.forEach((s, i) => s.classList.toggle("on", i === si));
+    si = (si + 1) % stages.length;
+  }, 1100);
+
+  document.getElementById("copy").addEventListener("click", e => {
+    navigator.clipboard.writeText(document.getElementById("addr").textContent).then(() => {
+      e.target.textContent = "COPIED";
+      setTimeout(() => e.target.textContent = "COPY", 1500);
+    }).catch(() => {});
+  });
+
+  document.documentElement.classList.add("js");
+  let pending = [...document.querySelectorAll(".reveal")];
+  const reveal = () => {
+    pending = pending.filter(el => {
+      if (el.getBoundingClientRect().top > innerHeight * .9) return true;
+      el.classList.add("in");
+      return false;
+    });
+    if (!pending.length) removeEventListener("scroll", reveal);
+  };
+  addEventListener("scroll", reveal, { passive: true });
+  addEventListener("resize", reveal);
+  reveal();
+</script>
+</body>
+</html>
